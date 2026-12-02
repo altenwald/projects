@@ -15,27 +15,41 @@
   <div class="log-list">
     {% for post in posts %}
     <article class="clean-card">
-      <div class="clean-meta">
-        {% if post.source %}
-        <span class="badge badge-zero">{{ post.source }}</span>
-        {% else %}
-        <span class="badge badge-lang">Altenwald Projects</span>
+      <div class="clean-card-top">
+        {% if post.logo %}
+        <a class="log-logo-wrap" href="{% if post.external_url %}{{ post.external_url }}{% else %}{{site_root}}blog/{{ post.id }}/{% endif %}"{% if post.external_url %} target="_blank" rel="noopener"{% endif %}>
+          {% if post.logo == "altenwald.png" %}
+          <img class="logo-light" src="{{site_root}}images/logos/altenwald.png" alt="{{ post.title }}" loading="lazy">
+          <img class="logo-dark" src="{{site_root}}images/logos/altenwald_dark.png" alt="{{ post.title }}" loading="lazy">
+          {% else %}
+          <img src="{{site_root}}images/logos/{{ post.logo }}" alt="{{ post.title }}" loading="lazy">
+          {% endif %}
+        </a>
         {% endif %}
-        <span class="mono-date">{{ post.date }}</span>
-        {% if post.author %}
-        <span class="meta-author">&middot; {{ post.author }}</span>
-        {% endif %}
+        <div class="clean-card-body">
+          <div class="clean-meta">
+            {% if post.source %}
+            <span class="badge badge-zero">{{ post.source }}</span>
+            {% else %}
+            <span class="badge badge-lang">Altenwald Projects</span>
+            {% endif %}
+            <span class="mono-date">{{ post.date }}</span>
+            {% if post.author %}
+            <span class="meta-author">&middot; {{ post.author }}</span>
+            {% endif %}
+          </div>
+
+          <h2 class="clean-title clean-title-lg">
+            {% if post.external_url %}
+            <a href="{{ post.external_url }}" target="_blank" rel="noopener">{{ post.title }}</a>
+            {% else %}
+            <a href="{{site_root}}blog/{{ post.id }}/">{{ post.title }}</a>
+            {% endif %}
+          </h2>
+
+          <p class="clean-excerpt">{{ post.excerpt }}</p>
+        </div>
       </div>
-
-      <h2 class="clean-title clean-title-lg">
-        {% if post.external_url %}
-        <a href="{{ post.external_url }}" target="_blank" rel="noopener">{{ post.title }}</a>
-        {% else %}
-        <a href="{{site_root}}blog/{{ post.id }}/">{{ post.title }}</a>
-        {% endif %}
-      </h2>
-
-      <p class="clean-excerpt">{{ post.excerpt }}</p>
 
       <div class="clean-footer">
         <span class="clean-kind-hint">

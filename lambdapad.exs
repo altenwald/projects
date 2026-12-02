@@ -47,10 +47,30 @@ blog do
         |> Map.values()
         |> Enum.sort_by(& &1["order"])
 
+      project_logos =
+        "projects/*.md"
+        |> Path.wildcard()
+        |> Enum.reduce(%{}, fn path, acc ->
+          meta =
+            path
+            |> File.read!()
+            |> String.split(~r/\r?\n/)
+            |> Enum.take_while(&(String.trim(&1) != ""))
+            |> Enum.reduce(%{}, fn line, m ->
+              case String.split(line, ":", parts: 2) do
+                [k, v] -> Map.put(m, String.trim(k), String.trim(v))
+                _ -> m
+              end
+            end)
+
+          if meta["id"] && meta["logo"], do: Map.put(acc, meta["id"], meta["logo"]), else: acc
+        end)
+
       config
       |> Map.put("site_root", config["blog"]["url"])
       |> Map.put("lang_nav", lang_nav)
       |> Map.put("elixir_cat_nav", elixir_cat_nav)
+      |> Map.put("project_logos", project_logos)
     end
   end
 
@@ -233,8 +253,15 @@ blog do
       index, _vars -> "/blog/page/#{index}/"
     end
     set var_name: "posts"
-    set transform_on_page: fn(posts, _config) ->
-      Enum.sort_by(posts, & &1["date"], :desc)
+    set transform_on_page: fn(posts, config) ->
+      project_logos = config["project_logos"] || %{}
+
+      posts
+      |> Enum.map(fn post ->
+        logo = project_logos[post["project"]] || post["logo"] || "altenwald.png"
+        Map.put(post, "logo", logo)
+      end)
+      |> Enum.sort_by(& &1["date"], :desc)
     end
   end
 
@@ -243,8 +270,15 @@ blog do
     set template: "post.html"
     set uri: "/blog/{{post.id}}"
     set var_name: "post"
-    set transform_on_page: fn(posts, _config) ->
-      Enum.reject(posts, &Map.has_key?(&1, "external_url"))
+    set transform_on_page: fn(posts, config) ->
+      project_logos = config["project_logos"] || %{}
+
+      posts
+      |> Enum.reject(&Map.has_key?(&1, "external_url"))
+      |> Enum.map(fn post ->
+        logo = project_logos[post["project"]] || post["logo"] || "altenwald.png"
+        Map.put(post, "logo", logo)
+      end)
     end
   end
 

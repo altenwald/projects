@@ -9,18 +9,32 @@
   </div>
 
   <header class="article-header">
-    <div class="clean-meta">
-      <span class="badge badge-lang">Altenwald Projects</span>
-      <span class="mono-date">{{ post.date }}</span>
-      {% if post.author %}
-      <span class="meta-author">&middot; {{ post.author }}</span>
+    <div class="clean-card-top" style="align-items: center;">
+      {% if post.logo %}
+      <div class="log-logo-wrap">
+        {% if post.logo == "altenwald.png" %}
+        <img class="logo-light" src="{{site_root}}images/logos/altenwald.png" alt="{{ post.title }}">
+        <img class="logo-dark" src="{{site_root}}images/logos/altenwald_dark.png" alt="{{ post.title }}">
+        {% else %}
+        <img src="{{site_root}}images/logos/{{ post.logo }}" alt="{{ post.title }}">
+        {% endif %}
+      </div>
       {% endif %}
+      <div class="clean-card-body">
+        <div class="clean-meta">
+          <span class="badge badge-lang">Altenwald Projects</span>
+          <span class="mono-date">{{ post.date }}</span>
+          {% if post.author %}
+          <span class="meta-author">&middot; {{ post.author }}</span>
+          {% endif %}
+        </div>
+
+        <h1 class="article-title">{{ post.title }}</h1>
+      </div>
     </div>
 
-    <h1 class="article-title">{{ post.title }}</h1>
-
     {% if post.excerpt %}
-    <p class="article-subtitle">{{ post.excerpt }}</p>
+    <p class="article-subtitle" style="margin-top: 1rem;">{{ post.excerpt }}</p>
     {% endif %}
   </header>
 
