@@ -144,7 +144,7 @@ blog do
             end)
 
           ext_url = meta["external_url"]
-          logo = project_logos[meta["project"]] || meta["logo"] || "altenwald.png"
+          logo = project_logos[meta["project"]] || meta["logo"] || "altenwald_icon.png"
 
           %{
             "kind" => "post",
@@ -258,7 +258,7 @@ blog do
 
       posts
       |> Enum.map(fn post ->
-        logo = project_logos[post["project"]] || post["logo"] || "altenwald.png"
+        logo = project_logos[post["project"]] || post["logo"] || "altenwald_icon.png"
         Map.put(post, "logo", logo)
       end)
       |> Enum.sort_by(& &1["date"], :desc)
@@ -276,7 +276,7 @@ blog do
       posts
       |> Enum.reject(&Map.has_key?(&1, "external_url"))
       |> Enum.map(fn post ->
-        logo = project_logos[post["project"]] || post["logo"] || "altenwald.png"
+        logo = project_logos[post["project"]] || post["logo"] || "altenwald_icon.png"
         Map.put(post, "logo", logo)
       end)
     end

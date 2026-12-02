@@ -605,6 +605,10 @@ a:hover {
   display: block;
 }
 
+[data-theme="dark"] .logo-invert-dark {
+  filter: invert(1);
+}
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;

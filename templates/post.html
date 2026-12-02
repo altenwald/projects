@@ -12,9 +12,8 @@
     <div class="clean-card-top" style="align-items: center;">
       {% if post.logo %}
       <div class="log-logo-wrap">
-        {% if post.logo == "altenwald.png" %}
-        <img class="logo-light" src="{{site_root}}images/logos/altenwald.png" alt="{{ post.title }}">
-        <img class="logo-dark" src="{{site_root}}images/logos/altenwald_dark.png" alt="{{ post.title }}">
+        {% if post.logo == "altenwald_icon.png" %}
+        <img class="logo-invert-dark" src="{{site_root}}images/logos/altenwald_icon.png" alt="{{ post.title }}">
         {% else %}
         <img src="{{site_root}}images/logos/{{ post.logo }}" alt="{{ post.title }}">
         {% endif %}

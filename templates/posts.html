@@ -18,9 +18,8 @@
       <div class="clean-card-top">
         {% if post.logo %}
         <a class="log-logo-wrap" href="{% if post.external_url %}{{ post.external_url }}{% else %}{{site_root}}blog/{{ post.id }}/{% endif %}"{% if post.external_url %} target="_blank" rel="noopener"{% endif %}>
-          {% if post.logo == "altenwald.png" %}
-          <img class="logo-light" src="{{site_root}}images/logos/altenwald.png" alt="{{ post.title }}" loading="lazy">
-          <img class="logo-dark" src="{{site_root}}images/logos/altenwald_dark.png" alt="{{ post.title }}" loading="lazy">
+          {% if post.logo == "altenwald_icon.png" %}
+          <img class="logo-invert-dark" src="{{site_root}}images/logos/altenwald_icon.png" alt="{{ post.title }}" loading="lazy">
           {% else %}
           <img src="{{site_root}}images/logos/{{ post.logo }}" alt="{{ post.title }}" loading="lazy">
           {% endif %}
