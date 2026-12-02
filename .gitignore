@@ -1,4 +1,5 @@
 site/
 _build/
 deps/
+posts/ext-*.md
 .DS_Store

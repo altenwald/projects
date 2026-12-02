@@ -172,11 +172,50 @@ blog do
     set template: "post.html"
     set uri: "/blog/{{post.id}}"
     set var_name: "post"
+    set transform_on_page: fn(posts, _config) ->
+      Enum.reject(posts, &Map.has_key?(&1, "external_url"))
+    end
   end
 
   pages "support" do
     set index: true
     set template: "support.html"
     set uri: "/support"
+  end
+
+  pages "sitemap" do
+    set from: :projects
+    set index: true
+    set var_name: "sitemap"
+    set uri: "/sitemap.xml"
+    set uri_type: :file
+    set template: "sitemap.xml"
+    set transform_on_page: fn(projects, _config) ->
+      local_posts =
+        "posts/*.md"
+        |> Path.wildcard()
+        |> Enum.reject(&String.starts_with?(Path.basename(&1), "ext-"))
+        |> Enum.map(fn path ->
+          meta =
+            path
+            |> File.read!()
+            |> String.split(~r/\r?\n/)
+            |> Enum.take_while(&(String.trim(&1) != ""))
+            |> Enum.reduce(%{}, fn line, acc ->
+              case String.split(line, ":", parts: 2) do
+                [k, v] -> Map.put(acc, String.trim(k), String.trim(v))
+                _ -> acc
+              end
+            end)
+
+          %{"id" => meta["id"], "date" => meta["date"]}
+        end)
+        |> Enum.sort_by(& &1["date"], :desc)
+
+      %{
+        "projects" => Enum.sort_by(projects, &String.to_integer(&1["order"])),
+        "posts" => local_posts
+      }
+    end
   end
 end

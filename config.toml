@@ -93,3 +93,16 @@ title = "Elixir XMPP"
 pill = "Elixir · XMPP"
 heading = "XMPP Ecosystem"
 desc = "Components, XEP extensions, and testing tools for building scalable XMPP services in Elixir."
+
+[blog_sources.lambdapad]
+type = "rss"
+name = "Lambdapad Blog"
+url = "https://lambdapad.com/blog/rss.xml"
+
+[blog_sources.prisma]
+type = "sitemap"
+name = "Prisma Blog"
+url = "https://prisma.altenwald.com/sitemap.xml"
+path_prefix = "/blog/"
+author = "Manuel Rubio (Altenwald)"
+

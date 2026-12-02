@@ -41,6 +41,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: elixir scripts/sync_versions.exs
 
+      - name: Sync external project blogs
+        run: elixir scripts/sync_blog.exs
+
       - name: Build site with Lambdapad
         run: ~/.mix/escripts/lpad
 

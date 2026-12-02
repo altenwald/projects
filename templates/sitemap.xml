@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% for lang in lang_nav %}
+  <url>
+    <loc>https://projects.altenwald.com/{{ lang.uri }}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  {% endfor %}
+  {% for cat in elixir_cat_nav %}
+  {% if cat.uri != "" %}
+  <url>
+    <loc>https://projects.altenwald.com/{{ cat.uri }}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  {% endif %}
+  {% endfor %}
+  <url>
+    <loc>https://projects.altenwald.com/blog/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://projects.altenwald.com/support/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  {% for project in sitemap.projects %}
+  <url>
+    <loc>https://projects.altenwald.com/projects/{{ project.id }}/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  {% endfor %}
+  {% for post in sitemap.posts %}
+  <url>
+    <loc>https://projects.altenwald.com/blog/{{ post.id }}/</loc>
+    <lastmod>{{ post.date }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  {% endfor %}
+</urlset>

@@ -7,7 +7,7 @@
   <div class="hero-inner">
     <span class="hero-pill">Engineering &amp; Releases</span>
     <h1>Altenwald Projects Blog</h1>
-    <p>Release notes, architecture deep-dives, and updates from our open-source Elixir and Erlang libraries.</p>
+    <p>Release notes, architecture deep-dives, and aggregated articles across all our open-source BEAM projects.</p>
   </div>
 </section>
 
@@ -15,10 +15,21 @@
   <div class="post-list">
     {% for post in posts %}
     <article class="post-card">
-      <div class="post-meta">{{ post.date }} &middot; {{ post.author }}</div>
+      <div class="post-meta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+        <span>{{ post.date }} &middot; {{ post.author }}</span>
+        {% if post.source %}
+        <span class="badge badge-zero">{{ post.source }}</span>
+        {% endif %}
+      </div>
+      {% if post.external_url %}
+      <h2><a href="{{ post.external_url }}" target="_blank" rel="noopener">{{ post.title }}</a></h2>
+      <p class="post-excerpt">{{ post.excerpt }}</p>
+      <a class="btn btn-primary" href="{{ post.external_url }}" target="_blank" rel="noopener">Read on {{ post.source }} &nearr;</a>
+      {% else %}
       <h2><a href="{{site_root}}blog/{{ post.id }}/">{{ post.title }}</a></h2>
       <p class="post-excerpt">{{ post.excerpt }}</p>
       <a class="btn btn-primary" href="{{site_root}}blog/{{ post.id }}/">Read article &rarr;</a>
+      {% endif %}
     </article>
     {% empty %}
     <div class="detail-card">
