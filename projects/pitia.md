@@ -3,6 +3,7 @@ title   : Pitia
 category: 0-deps
 order   : 17
 version : 0.1.0
+released: 2026-12-02
 language: Erlang
 license : MIT
 logo    : pitia.png

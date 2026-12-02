@@ -3,6 +3,7 @@ title   : SOAP
 category: xml
 order   : 14
 version : 0.1.2
+released: 2026-09-17
 language: Elixir
 license : MIT
 logo    : soap.svg

@@ -3,6 +3,7 @@ title   : MIXite
 category: xmpp
 order   : 12
 version : 0.1.0
+released: 2022-05-05
 language: Elixir
 license : LGPL-2.1
 logo    : mixite.svg

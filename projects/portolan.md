@@ -3,6 +3,7 @@ title   : Portolan
 category: 0-deps
 order   : 2
 version : 0.2.0
+released: 2026-10-07
 language: Elixir
 license : MIT
 logo    : portolan.svg

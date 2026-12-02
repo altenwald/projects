@@ -3,6 +3,7 @@ title   : Prisma
 category: 0-deps
 order   : 3
 version : 0.2.12
+released: 2026-11-29
 language: Erlang
 license : MIT
 logo    : prisma.svg

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}{{ blog.title }}{% endblock %}
+
+{% block body %}
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-pill">Open Source &middot; Release &amp; Blog Log</span>
+    <h1>Altenwald <span class="text-gradient">Projects Log</span></h1>
+    <p>{{ blog.description }}</p>
+  </div>
+</section>
+
+<main class="container container-narrow">
+  <div class="log-list">
+    {% for item in changelog.events %}
+    <article class="clean-card">
+      <div class="clean-card-top">
+        {% if item.logo %}
+        <a class="log-logo-wrap" href="{{ item.url }}">
+          <img src="{{site_root}}images/logos/{{ item.logo }}" alt="{{ item.title }}" loading="lazy">
+        </a>
+        {% endif %}
+        <div class="clean-card-body">
+          <div class="clean-meta">
+            {% if item.kind == "release" %}
+            <span class="badge badge-lang">Release</span>
+            <span class="badge badge-zero">{{ item.badge }}</span>
+            {% else %}
+            <span class="badge badge-license">Article</span>
+            <span class="badge badge-zero">{{ item.badge }}</span>
+            {% endif %}
+            <span class="mono-date">{{ item.date }}</span>
+          </div>
+          <h2 class="clean-title">
+            {% if item.external %}
+            <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a>
+            {% else %}
+            <a href="{{ item.url }}">{{ item.title }}</a>
+            {% endif %}
+          </h2>
+          {% if item.summary %}
+          <p class="clean-excerpt">{{ item.summary }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="clean-footer">
+        <span class="clean-kind-hint">
+          {% if item.kind == "release" %}Package Release{% else %}Engineering Blog{% endif %}
+        </span>
+        {% if item.external %}
+        <a class="clean-link" href="{{ item.url }}" target="_blank" rel="noopener">
+          <span>{{ item.cta }}</span>
+          <span class="arrow">&nearr;</span>
+        </a>
+        {% else %}
+        <a class="clean-link" href="{{ item.url }}">
+          <span>{{ item.cta }}</span>
+          <span class="arrow">&rarr;</span>
+        </a>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}

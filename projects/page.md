@@ -3,6 +3,7 @@ title   : Page
 category: 0-deps
 order   : 1
 version : 0.1.1
+released: 2026-11-24
 language: Elixir
 license : MIT
 logo    : page.svg

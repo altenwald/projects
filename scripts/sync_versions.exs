@@ -1,12 +1,13 @@
-# Sync project versions in projects/*.md from Hex.pm (or GitHub fallback).
+# Sync project versions and release dates in projects/*.md from Hex.pm (or GitHub fallback).
 # Fails strictly (exit 1) without modifying any file if any project's version
-# cannot be fetched or parsed as a valid SemVer string.
+# or release date cannot be fetched or parsed.
 
 :inets.start()
 :ssl.start()
 
 defmodule SyncVersions do
   @semver_re ~r/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/
+  @date_re ~r/^\d{4}-\d{2}-\d{2}$/
   @user_agent ~c"altenwald-projects-sync/1.0 (+https://projects.altenwald.com)"
 
   def run(args) do
@@ -27,20 +28,25 @@ defmodule SyncVersions do
         content = File.read!(path)
         meta = parse_frontmatter(content)
         pid = meta["id"] || Path.basename(path)
-        current = meta["version"] || fail("[#{pid}]: missing 'version' field in #{path}")
+        current_ver = meta["version"] || fail("[#{pid}]: missing 'version' field in #{path}")
+        current_rel = meta["released"]
 
         if String.downcase(meta["sync"] || "true") == "false" do
-          IO.puts("SKIP   #{String.pad_trailing(pid, 12)} (sync=false): #{current}")
+          IO.puts("SKIP   #{String.pad_trailing(pid, 12)} (sync=false): #{current_ver}")
           acc
         else
-          {source, latest} = fetch_version(pid, meta)
+          {source, latest_ver, latest_rel} = fetch_release(pid, meta)
 
-          if latest != current do
-            updated = replace_version(pid, path, content, latest)
-            IO.puts("UPDATE #{String.pad_trailing(pid, 12)} (#{source}): #{current} -> #{latest}")
+          if latest_ver != current_ver or latest_rel != current_rel do
+            updated = update_frontmatter(pid, path, content, latest_ver, latest_rel)
+
+            IO.puts(
+              "UPDATE #{String.pad_trailing(pid, 12)} (#{source}): #{current_ver} (#{current_rel || "-"}) -> #{latest_ver} (#{latest_rel})"
+            )
+
             [{path, updated} | acc]
           else
-            IO.puts("OK     #{String.pad_trailing(pid, 12)} (#{source}): #{current}")
+            IO.puts("OK     #{String.pad_trailing(pid, 12)} (#{source}): #{current_ver} (#{latest_rel})")
             acc
           end
         end
@@ -54,7 +60,7 @@ defmodule SyncVersions do
     end
   end
 
-  defp fetch_version(pid, %{"hex" => hex_url}) when hex_url != "" do
+  defp fetch_release(pid, %{"hex" => hex_url}) when hex_url != "" do
     pkg = hex_url |> String.trim_trailing("/") |> String.split("/") |> List.last()
 
     data =
@@ -71,10 +77,24 @@ defmodule SyncVersions do
       fail("[#{pid}]: invalid Hex version for #{pkg}: #{inspect(version)}")
     end
 
-    {"hex.pm", version}
+    release =
+      Enum.find(data["releases"] || [], &(&1["version"] == version)) ||
+        List.first(data["releases"] || [])
+
+    released =
+      case release && release["inserted_at"] do
+        ts when is_binary(ts) -> String.slice(ts, 0, 10)
+        _ -> nil
+      end
+
+    unless is_binary(released) and Regex.match?(@date_re, released) do
+      fail("[#{pid}]: invalid Hex release date for #{pkg}: #{inspect(released)}")
+    end
+
+    {"hex.pm", version, released}
   end
 
-  defp fetch_version(pid, %{"github" => gh_url}) when gh_url != "" do
+  defp fetch_release(pid, %{"github" => gh_url}) when gh_url != "" do
     slug =
       gh_url
       |> String.replace_prefix("https://github.com/", "")
@@ -85,10 +105,14 @@ defmodule SyncVersions do
         fetch_tag_version(slug) ||
         fail("[#{pid}]: could not determine SemVer version from GitHub for #{slug}")
 
-    {"github", version}
+    released =
+      fetch_latest_commit_date(slug) ||
+        fail("[#{pid}]: could not determine release date from GitHub for #{slug}")
+
+    {"github", version, released}
   end
 
-  defp fetch_version(pid, _meta) do
+  defp fetch_release(pid, _meta) do
     fail("[#{pid}]: neither 'hex' nor 'github' URL is defined")
   end
 
@@ -127,6 +151,25 @@ defmodule SyncVersions do
       name = tag["name"] |> to_string() |> String.trim_leading("v")
       if Regex.match?(@semver_re, name), do: name
     end)
+  end
+
+  defp fetch_latest_commit_date(slug) do
+    url = "https://api.github.com/repos/#{slug}/commits?per_page=1"
+
+    case url |> http_get!() |> :json.decode() do
+      [commit | _] ->
+        date =
+          get_in(commit, ["commit", "committer", "date"]) ||
+            get_in(commit, ["commit", "author", "date"])
+
+        if is_binary(date) and byte_size(date) >= 10 do
+          d = String.slice(date, 0, 10)
+          if Regex.match?(@date_re, d), do: d
+        end
+
+      _ ->
+        nil
+    end
   end
 
   defp http_get!(url) do
@@ -180,11 +223,17 @@ defmodule SyncVersions do
     end)
   end
 
-  defp replace_version(pid, path, content, latest) do
-    if Regex.match?(~r/^version\s*:\s*.*$/m, content) do
-      Regex.replace(~r/^(version\s*:\s*).*$/m, content, "\\g{1}#{latest}", global: false)
-    else
+  defp update_frontmatter(pid, path, content, latest_ver, latest_rel) do
+    unless Regex.match?(~r/^version\s*:\s*.*$/m, content) do
       fail("[#{pid}]: could not replace version line in #{path}")
+    end
+
+    updated = Regex.replace(~r/^(version\s*:\s*).*$/m, content, "\\g{1}#{latest_ver}", global: false)
+
+    if Regex.match?(~r/^released\s*:\s*.*$/m, updated) do
+      Regex.replace(~r/^(released\s*:\s*).*$/m, updated, "\\g{1}#{latest_rel}", global: false)
+    else
+      Regex.replace(~r/^(version\s*:\s*.*)$/m, updated, "\\g{1}\nreleased: #{latest_rel}", global: false)
     end
   end
 

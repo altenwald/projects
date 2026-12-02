@@ -3,6 +3,7 @@ title   : Padmark
 category: 0-deps
 order   : 8
 version : 1.4.51
+released: 2026-11-23
 language: Elixir
 license : Apache-2.0
 logo    : padmark.svg

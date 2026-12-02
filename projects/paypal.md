@@ -3,6 +3,7 @@ title   : Paypal
 category: apis
 order   : 7
 version : 0.3.1
+released: 2026-09-28
 language: Elixir
 license : MIT
 logo    : paypal.svg

@@ -3,6 +3,7 @@ title   : Bottle
 category: xmpp
 order   : 13
 version : 1.0.1
+released: 2021-07-17
 language: Elixir
 license : LGPL-2.1
 logo    : bottle.svg

@@ -80,8 +80,75 @@ blog do
   pages "index" do
     set from: :projects
     set index: true
-    set template: "projects_list.html"
+    set template: "changelog.html"
     set uri: "/"
+    set var_name: "changelog"
+    set transform_on_page: fn(projects, _config) ->
+      release_events =
+        projects
+        |> Enum.filter(&is_binary(&1["released"]))
+        |> Enum.map(fn p ->
+          %{
+            "kind" => "release",
+            "date" => p["released"],
+            "title" => "#{p["title"]} v#{p["version"]}",
+            "summary" => p["tagline"],
+            "badge" => p["language"],
+            "logo" => p["logo"],
+            "url" => "/projects/#{p["id"]}/",
+            "external" => false,
+            "cta" => "View project"
+          }
+        end)
+
+      post_events =
+        "posts/*.md"
+        |> Path.wildcard()
+        |> Enum.map(fn path ->
+          meta =
+            path
+            |> File.read!()
+            |> String.split(~r/\r?\n/)
+            |> Enum.take_while(&(String.trim(&1) != ""))
+            |> Enum.reduce(%{}, fn line, acc ->
+              case String.split(line, ":", parts: 2) do
+                [k, v] -> Map.put(acc, String.trim(k), String.trim(v))
+                _ -> acc
+              end
+            end)
+
+          ext_url = meta["external_url"]
+
+          %{
+            "kind" => "post",
+            "date" => meta["date"] || "2026-01-01",
+            "title" => meta["title"],
+            "summary" => meta["excerpt"] || "",
+            "badge" => meta["source"] || "Blog",
+            "logo" => nil,
+            "url" => ext_url || "/blog/#{meta["id"]}/",
+            "external" => is_binary(ext_url) and ext_url != "",
+            "cta" => if(is_binary(ext_url) and ext_url != "", do: "Read on #{meta["source"]}", else: "Read article")
+          }
+        end)
+
+      events =
+        (release_events ++ post_events)
+        |> Enum.sort_by(& &1["date"], :desc)
+
+      %{
+        "events" => events,
+        "release_count" => length(release_events),
+        "post_count" => length(post_events)
+      }
+    end
+  end
+
+  pages "elixir" do
+    set from: :projects
+    set index: true
+    set template: "projects_list.html"
+    set uri: "/elixir"
     set var_name: "section"
     set transform_on_page: build_section("elixir")
   end

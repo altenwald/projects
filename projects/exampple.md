@@ -3,6 +3,7 @@ title   : eXaMPPle
 category: xmpp
 order   : 10
 version : 0.10.6
+released: 2022-06-03
 language: Elixir
 license : LGPL-2.1
 logo    : exampple.svg

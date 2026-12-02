@@ -3,6 +3,7 @@ title   : Plotto
 category: 0-deps
 order   : 4
 version : 0.8.0
+released: 2026-11-24
 language: Elixir
 license : MIT
 logo    : plotto.png

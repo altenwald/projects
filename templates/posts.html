@@ -5,31 +5,54 @@
 {% block body %}
 <section class="hero">
   <div class="hero-inner">
-    <span class="hero-pill">Engineering &amp; Releases</span>
-    <h1>Altenwald Projects Blog</h1>
-    <p>Release notes, architecture deep-dives, and aggregated articles across all our open-source BEAM projects.</p>
+    <span class="hero-pill">Engineering Notes &amp; Releases</span>
+    <h1>Altenwald <span class="text-gradient">Projects Blog</span></h1>
+    <p>Release announcements, architecture deep-dives, and aggregated articles from our open-source BEAM ecosystem.</p>
   </div>
 </section>
 
-<main class="container">
-  <div class="post-list">
+<main class="container container-narrow">
+  <div class="log-list">
     {% for post in posts %}
-    <article class="post-card">
-      <div class="post-meta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
-        <span>{{ post.date }} &middot; {{ post.author }}</span>
+    <article class="clean-card">
+      <div class="clean-meta">
         {% if post.source %}
         <span class="badge badge-zero">{{ post.source }}</span>
+        {% else %}
+        <span class="badge badge-lang">Altenwald Projects</span>
+        {% endif %}
+        <span class="mono-date">{{ post.date }}</span>
+        {% if post.author %}
+        <span class="meta-author">&middot; {{ post.author }}</span>
         {% endif %}
       </div>
-      {% if post.external_url %}
-      <h2><a href="{{ post.external_url }}" target="_blank" rel="noopener">{{ post.title }}</a></h2>
-      <p class="post-excerpt">{{ post.excerpt }}</p>
-      <a class="btn btn-primary" href="{{ post.external_url }}" target="_blank" rel="noopener">Read on {{ post.source }} &nearr;</a>
-      {% else %}
-      <h2><a href="{{site_root}}blog/{{ post.id }}/">{{ post.title }}</a></h2>
-      <p class="post-excerpt">{{ post.excerpt }}</p>
-      <a class="btn btn-primary" href="{{site_root}}blog/{{ post.id }}/">Read article &rarr;</a>
-      {% endif %}
+
+      <h2 class="clean-title clean-title-lg">
+        {% if post.external_url %}
+        <a href="{{ post.external_url }}" target="_blank" rel="noopener">{{ post.title }}</a>
+        {% else %}
+        <a href="{{site_root}}blog/{{ post.id }}/">{{ post.title }}</a>
+        {% endif %}
+      </h2>
+
+      <p class="clean-excerpt">{{ post.excerpt }}</p>
+
+      <div class="clean-footer">
+        <span class="clean-kind-hint">
+          {% if post.external_url %}External Article{% else %}Local Article{% endif %}
+        </span>
+        {% if post.external_url %}
+        <a class="clean-link" href="{{ post.external_url }}" target="_blank" rel="noopener">
+          <span>Read on {{ post.source }}</span>
+          <span class="arrow">&nearr;</span>
+        </a>
+        {% else %}
+        <a class="clean-link" href="{{site_root}}blog/{{ post.id }}/">
+          <span>Read full article</span>
+          <span class="arrow">&rarr;</span>
+        </a>
+        {% endif %}
+      </div>
     </article>
     {% empty %}
     <div class="detail-card">

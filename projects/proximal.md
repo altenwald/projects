@@ -3,6 +3,7 @@ title   : proXiMaL
 category: xml
 order   : 9
 version : 1.0.1
+released: 2026-11-24
 language: Elixir
 license : MIT
 logo    : proximal.svg

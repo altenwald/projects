@@ -3,6 +3,7 @@ title   : Press
 category: 0-deps
 order   : 5
 version : 0.1.1
+released: 2026-08-20
 language: Elixir
 license : MIT
 logo    : press.png

@@ -3,6 +3,7 @@ title   : Penlight
 category: testing
 order   : 16
 version : 0.3.0
+released: 2026-11-29
 language: Gleam
 license : Apache-2.0
 logo    : penlight.png
