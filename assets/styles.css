@@ -463,6 +463,11 @@ a:hover {
   line-height: 1.5;
 }
 
+.detail-content pre code.hljs {
+  background: transparent;
+  padding: 0;
+}
+
 .detail-content code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.9em;

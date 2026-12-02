@@ -11,6 +11,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{site_root}}favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="{{site_root}}favicon/favicon-16x16.png">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="https://projects.altenwald.com/sitemap.xml">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/github-dark.min.css">
     <link href="{{site_root}}css/styles.css" rel="stylesheet">
     <script>
       (function () {
@@ -80,6 +81,16 @@
           localStorage.setItem('theme', next);
         });
       })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/languages/erlang.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/languages/elixir.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/languages/go.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/languages/bash.min.js"></script>
+    <script>
+      if (window.hljs) {
+        hljs.highlightAll();
+      }
     </script>
   </body>
 </html>
