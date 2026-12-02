@@ -17,8 +17,13 @@
     <article class="clean-card">
       <div class="clean-card-top">
         {% if item.logo %}
-        <a class="log-logo-wrap" href="{{ item.url }}">
+        <a class="log-logo-wrap" href="{{ item.url }}"{% if item.external %} target="_blank" rel="noopener"{% endif %}>
+          {% if item.logo == "altenwald.png" %}
+          <img class="logo-light" src="{{site_root}}images/logos/altenwald.png" alt="{{ item.title }}" loading="lazy">
+          <img class="logo-dark" src="{{site_root}}images/logos/altenwald_dark.png" alt="{{ item.title }}" loading="lazy">
+          {% else %}
           <img src="{{site_root}}images/logos/{{ item.logo }}" alt="{{ item.title }}" loading="lazy">
+          {% endif %}
         </a>
         {% endif %}
         <div class="clean-card-body">

@@ -101,6 +101,8 @@ blog do
           }
         end)
 
+      project_logos = Map.new(projects, &{&1["id"], &1["logo"]})
+
       post_events =
         "posts/*.md"
         |> Path.wildcard()
@@ -118,6 +120,7 @@ blog do
             end)
 
           ext_url = meta["external_url"]
+          logo = project_logos[meta["project"]] || meta["logo"] || "altenwald.png"
 
           %{
             "kind" => "post",
@@ -125,7 +128,7 @@ blog do
             "title" => meta["title"],
             "summary" => meta["excerpt"] || "",
             "badge" => meta["source"] || "Blog",
-            "logo" => nil,
+            "logo" => logo,
             "url" => ext_url || "/blog/#{meta["id"]}/",
             "external" => is_binary(ext_url) and ext_url != "",
             "cta" => if(is_binary(ext_url) and ext_url != "", do: "Read on #{meta["source"]}", else: "Read article")

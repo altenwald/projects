@@ -52,6 +52,7 @@ defmodule SyncBlog do
 
       %{
         id: "ext-#{id}-#{slugify(link)}",
+        project: id,
         title: clean_single_line(title),
         date: parse_rfc2822_date(pub_date),
         author: if(author == "", do: "Manuel Rubio (Altenwald)", else: clean_single_line(author)),
@@ -86,6 +87,7 @@ defmodule SyncBlog do
 
       %{
         id: "ext-#{id}-#{slugify(loc)}",
+        project: id,
         title: clean_single_line(title),
         date: if(lastmod =~ ~r/^\d{4}-\d{2}-\d{2}/, do: String.slice(lastmod, 0, 10), else: "2026-01-01"),
         author: default_author,
@@ -99,6 +101,7 @@ defmodule SyncBlog do
   defp write_post_stub(post) do
     content = """
     id          : #{post.id}
+    project     : #{post.project}
     title       : #{post.title}
     date        : #{post.date}
     author      : #{post.author}
