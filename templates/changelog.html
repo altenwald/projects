@@ -13,7 +13,7 @@
 
 <main class="container container-narrow">
   <div class="log-list">
-    {% for item in changelog.events %}
+    {% for item in events %}
     <article class="clean-card">
       <div class="clean-card-top">
         {% if item.logo %}
@@ -69,5 +69,6 @@
     </article>
     {% endfor %}
   </div>
+  {% include "pagination.html" %}
 </main>
 {% endblock %}

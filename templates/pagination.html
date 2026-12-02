@@ -1,0 +1,14 @@
+{% if pager.prev_url or pager.next_url %}
+<nav class="pagination" aria-label="Pagination">
+  <div>
+    {% if pager.prev_url %}
+    <a class="btn" href="{{ pager.prev_url }}">&larr; Newer</a>
+    {% endif %}
+  </div>
+  <div>
+    {% if pager.next_url %}
+    <a class="btn btn-primary" href="{{ pager.next_url }}">Older &rarr;</a>
+    {% endif %}
+  </div>
+</nav>
+{% endif %}

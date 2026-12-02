@@ -3,6 +3,7 @@ title = "Altenwald — Open Source Projects"
 description = "Open-source Elixir and Erlang libraries crafted by Altenwald: zero-dependency BEAM tools, API integrations, and the XMPP ecosystem."
 author = "Manuel Rubio (Altenwald)"
 url = "/"
+per_page = 10
 
 [languages.erlang]
 order = 1

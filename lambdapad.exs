@@ -80,9 +80,13 @@ blog do
   pages "index" do
     set from: :projects
     set index: true
+    set paginated: fn(_items, config) -> config["blog"]["per_page"] || 10 end
     set template: "changelog.html"
-    set uri: "/"
-    set var_name: "changelog"
+    set uri: fn
+      1, _vars -> "/"
+      index, _vars -> "/page/#{index}/"
+    end
+    set var_name: "events"
     set transform_on_page: fn(projects, _config) ->
       release_events =
         projects
@@ -135,15 +139,8 @@ blog do
           }
         end)
 
-      events =
-        (release_events ++ post_events)
-        |> Enum.sort_by(& &1["date"], :desc)
-
-      %{
-        "events" => events,
-        "release_count" => length(release_events),
-        "post_count" => length(post_events)
-      }
+      (release_events ++ post_events)
+      |> Enum.sort_by(& &1["date"], :desc)
     end
   end
 
@@ -229,8 +226,12 @@ blog do
   pages "blog" do
     set from: :posts
     set index: true
+    set paginated: fn(_items, config) -> config["blog"]["per_page"] || 10 end
     set template: "posts.html"
-    set uri: "/blog"
+    set uri: fn
+      1, _vars -> "/blog/"
+      index, _vars -> "/blog/page/#{index}/"
+    end
     set var_name: "posts"
     set transform_on_page: fn(posts, _config) ->
       Enum.sort_by(posts, & &1["date"], :desc)
