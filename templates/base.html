@@ -90,6 +90,37 @@
     <script>
       if (window.hljs) {
         hljs.highlightAll();
+        document.querySelectorAll('code.erlang.hljs').forEach(function (block) {
+          var walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null);
+          var nodes = [];
+          var node;
+          while ((node = walker.nextNode())) {
+            if (node.parentNode === block) nodes.push(node);
+          }
+          nodes.forEach(function (textNode) {
+            var text = textNode.nodeValue;
+            var re = /\b([a-z][a-zA-Z0-9_@]*)\b/g;
+            if (!re.test(text)) return;
+            re.lastIndex = 0;
+            var frag = document.createDocumentFragment();
+            var last = 0;
+            var m;
+            while ((m = re.exec(text)) !== null) {
+              if (m.index > last) {
+                frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+              }
+              var span = document.createElement('span');
+              span.className = 'hljs-symbol';
+              span.textContent = m[1];
+              frag.appendChild(span);
+              last = re.lastIndex;
+            }
+            if (last < text.length) {
+              frag.appendChild(document.createTextNode(text.slice(last)));
+            }
+            textNode.parentNode.replaceChild(frag, textNode);
+          });
+        });
       }
     </script>
   </body>
