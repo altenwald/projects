@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} — {{ blog.title }}{% endblock %}
+
+{% block body %}
+<main class="container">
+  <div class="breadcrumb">
+    <a href="{{site_root}}blog/">&larr; All Posts</a> / {{ post.title }}
+  </div>
+
+  <article class="detail-card">
+    <header class="detail-header" style="display: block;">
+      <div class="post-meta" style="margin-bottom: 0.45rem;">{{ post.date }} &middot; {{ post.author }}</div>
+      <h1 style="margin: 0 0 0.5rem; color: var(--navy);">{{ post.title }}</h1>
+      {% if post.excerpt %}
+      <p class="detail-tagline" style="margin-bottom: 0;">{{ post.excerpt }}</p>
+      {% endif %}
+    </header>
+
+    <div class="detail-content">
+      {{ post.content | safe }}
+    </div>
+  </article>
+</main>
+{% endblock %}

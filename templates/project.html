@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} — {{ blog.title }}{% endblock %}
+
+{% block body %}
+<main class="container">
+  <div class="breadcrumb">
+    <a href="{{site_root}}">&larr; All Projects</a> / {{ project.title }}
+  </div>
+
+  <article class="detail-card">
+    <header class="detail-header">
+      <div class="detail-logo">
+        <img src="{{site_root}}images/logos/{{ project.logo }}" alt="{{ project.title }} logo">
+      </div>
+      <div class="detail-meta">
+        <h1>{{ project.title }}</h1>
+        <p class="detail-tagline">{{ project.tagline }}</p>
+        <div class="badges" style="margin-bottom: 1rem;">
+          <span class="card-version">v{{ project.version }}</span>
+          <span class="badge badge-lang">{{ project.language }}</span>
+          <span class="badge badge-license">{{ project.license }}</span>
+        </div>
+        <div class="card-actions" style="border-top: none; padding-top: 0;">
+          <a class="btn btn-primary" href="{{ project.github }}" target="_blank" rel="noopener">GitHub Repository</a>
+          {% if project.hex %}
+          <a class="btn" href="{{ project.hex }}" target="_blank" rel="noopener">Hex.pm</a>
+          {% endif %}
+          {% if project.docs %}
+          <a class="btn" href="{{ project.docs }}" target="_blank" rel="noopener">HexDocs</a>
+          {% endif %}
+        </div>
+      </div>
+    </header>
+
+    <div class="detail-content">
+      {{ project.content | safe }}
+    </div>
+  </article>
+</main>
+{% endblock %}

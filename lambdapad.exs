@@ -1,0 +1,182 @@
+import Lambdapad
+
+blog do
+  defp build_section(lang_id, category \\ nil) do
+    fn projects, config ->
+      lang_meta = config["languages"][lang_id]
+
+      meta =
+        if is_nil(category) do
+          lang_meta
+        else
+          config["elixir_categories"][category]
+        end
+
+      lang_name = lang_meta["name"]
+
+      items =
+        projects
+        |> Enum.filter(fn p ->
+          p["language"] == lang_name and
+            (is_nil(category) or category == "all" or p["category"] == category)
+        end)
+        |> Enum.sort_by(&String.to_integer(&1["order"]))
+
+      %{
+        "title" => meta["title"] || meta["name"],
+        "pill" => meta["pill"],
+        "heading" => meta["heading"],
+        "desc" => meta["desc"],
+        "active_lang" => lang_id,
+        "active_cat" => category || "all",
+        "empty" => meta["empty"] || "No projects published yet. Check back soon!",
+        "items" => items
+      }
+    end
+  end
+
+  config do
+    set transform: fn(config) ->
+      lang_nav =
+        config["languages"]
+        |> Map.values()
+        |> Enum.sort_by(& &1["order"])
+
+      elixir_cat_nav =
+        config["elixir_categories"]
+        |> Map.values()
+        |> Enum.sort_by(& &1["order"])
+
+      config
+      |> Map.put("site_root", config["blog"]["url"])
+      |> Map.put("lang_nav", lang_nav)
+      |> Map.put("elixir_cat_nav", elixir_cat_nav)
+    end
+  end
+
+  assets "cname" do
+    set from: "assets/CNAME"
+    set to: "site/CNAME"
+  end
+
+  assets "css" do
+    set from: "assets/*.css"
+    set to: "site/css"
+  end
+
+  assets "logos" do
+    set from: "assets/logos/*"
+    set to: "site/images/logos"
+  end
+
+  assets "favicon" do
+    set from: "assets/favicon/*"
+    set to: "site/favicon"
+  end
+
+  source projects: "projects/*.md"
+  source posts: "posts/*.md"
+
+  pages "index" do
+    set from: :projects
+    set index: true
+    set template: "projects_list.html"
+    set uri: "/"
+    set var_name: "section"
+    set transform_on_page: build_section("elixir")
+  end
+
+  pages "elixir-0-deps" do
+    set from: :projects
+    set index: true
+    set template: "projects_list.html"
+    set uri: "/elixir/0-deps"
+    set var_name: "section"
+    set transform_on_page: build_section("elixir", "0-deps")
+  end
+
+  pages "elixir-apis" do
+    set from: :projects
+    set index: true
+    set template: "projects_list.html"
+    set uri: "/elixir/apis"
+    set var_name: "section"
+    set transform_on_page: build_section("elixir", "apis")
+  end
+
+  pages "elixir-xml" do
+    set from: :projects
+    set index: true
+    set template: "projects_list.html"
+    set uri: "/elixir/xml"
+    set var_name: "section"
+    set transform_on_page: build_section("elixir", "xml")
+  end
+
+  pages "elixir-xmpp" do
+    set from: :projects
+    set index: true
+    set template: "projects_list.html"
+    set uri: "/elixir/xmpp"
+    set var_name: "section"
+    set transform_on_page: build_section("elixir", "xmpp")
+  end
+
+  pages "erlang" do
+    set from: :projects
+    set index: true
+    set template: "projects_list.html"
+    set uri: "/erlang"
+    set var_name: "section"
+    set transform_on_page: build_section("erlang")
+  end
+
+  pages "gleam" do
+    set from: :projects
+    set index: true
+    set template: "projects_list.html"
+    set uri: "/gleam"
+    set var_name: "section"
+    set transform_on_page: build_section("gleam")
+  end
+
+  pages "go" do
+    set from: :projects
+    set index: true
+    set template: "projects_list.html"
+    set uri: "/go"
+    set var_name: "section"
+    set transform_on_page: build_section("go")
+  end
+
+  pages "project" do
+    set from: :projects
+    set template: "project.html"
+    set uri: "/projects/{{project.id}}"
+    set var_name: "project"
+  end
+
+  pages "blog" do
+    set from: :posts
+    set index: true
+    set template: "posts.html"
+    set uri: "/blog"
+    set var_name: "posts"
+    set transform_on_page: fn(posts, _config) ->
+      Enum.sort_by(posts, & &1["date"], :desc)
+    end
+  end
+
+  pages "post" do
+    set from: :posts
+    set template: "post.html"
+    set uri: "/blog/{{post.id}}"
+    set var_name: "post"
+  end
+
+  pages "support" do
+    set index: true
+    set template: "support.html"
+    set uri: "/support"
+  end
+end

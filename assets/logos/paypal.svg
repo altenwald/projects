@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 80 352 315" width="512" height="420">
+  <ellipse cx="256" cy="374" rx="144" ry="12" fill="#1b3566" opacity="0.10"/>
+
+  <!-- Back card -->
+  <g transform="rotate(-7 256 222)">
+    <rect x="118" y="124" width="268" height="176" rx="22" fill="#d3e2fb" stroke="#1b3566" stroke-width="11" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Front payment card -->
+  <rect x="128" y="144" width="276" height="184" rx="22" fill="#eef4ff" stroke="#1b3566" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M148 156 H290" stroke="#ffffff" stroke-opacity="0.85" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- EMV chip -->
+  <rect x="156" y="178" width="54" height="40" rx="10" fill="#f5962a" stroke="#1b3566" stroke-width="8" stroke-linejoin="round"/>
+  <line x1="230" y1="190" x2="372" y2="190" stroke="#8fb3ea" stroke-width="10" stroke-linecap="round"/>
+  <line x1="230" y1="216" x2="332" y2="216" stroke="#8fb3ea" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Twin overlapping P emblem -->
+  <path d="M168 246 H210 A20 20 0 0 1 210 286 H184 V304 H168 Z" fill="#2f6fd6" stroke="#1b3566" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M198 258 H240 A20 20 0 0 1 240 298 H214 V314 H198 Z" fill="#1fb5a8" stroke="#1b3566" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Card network mark -->
+  <circle cx="348" cy="284" r="18" fill="#e8327c" stroke="#1b3566" stroke-width="7"/>
+  <circle cx="372" cy="284" r="18" fill="#f5962a" stroke="#1b3566" stroke-width="7" fill-opacity="0.9"/>
+</svg>

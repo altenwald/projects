@@ -1,0 +1,33 @@
+<article class="card">
+  <a class="card-logo-wrap" href="{{site_root}}projects/{{ project.id }}/">
+    <img src="{{site_root}}images/logos/{{ project.logo }}" alt="{{ project.title }} logo" loading="lazy">
+  </a>
+
+  <div class="card-head">
+    <h3 class="card-title">
+      <a href="{{site_root}}projects/{{ project.id }}/">{{ project.title }}</a>
+    </h3>
+    <span class="card-version">v{{ project.version }}</span>
+  </div>
+
+  <div class="badges">
+    <span class="badge badge-lang">{{ project.language }}</span>
+    {% if project.category == "0-deps" %}
+    <span class="badge badge-zero">0-deps</span>
+    {% endif %}
+    <span class="badge badge-license">{{ project.license }}</span>
+  </div>
+
+  <p class="card-desc">{{ project.tagline }}</p>
+
+  <div class="card-actions">
+    <a class="btn btn-primary" href="{{site_root}}projects/{{ project.id }}/">Details</a>
+    <a class="btn" href="{{ project.github }}" target="_blank" rel="noopener">GitHub</a>
+    {% if project.hex %}
+    <a class="btn" href="{{ project.hex }}" target="_blank" rel="noopener">Hex</a>
+    {% endif %}
+    {% if project.docs %}
+    <a class="btn" href="{{ project.docs }}" target="_blank" rel="noopener">Docs</a>
+    {% endif %}
+  </div>
+</article>

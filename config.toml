@@ -1,0 +1,95 @@
+[blog]
+title = "Altenwald — Open Source Projects"
+description = "Open-source Elixir and Erlang libraries crafted by Altenwald: zero-dependency BEAM tools, API integrations, and the XMPP ecosystem."
+author = "Manuel Rubio (Altenwald)"
+url = "/"
+
+[languages.erlang]
+order = 1
+id = "erlang"
+name = "Erlang"
+uri = "erlang/"
+pill = "Open Source · Erlang/OTP"
+heading = "Erlang Libraries"
+desc = "Static analysis, tooling, and libraries built on Erlang/OTP by Altenwald."
+empty = "No Erlang projects published yet. Check back soon!"
+
+[languages.elixir]
+order = 2
+id = "elixir"
+name = "Elixir"
+uri = ""
+pill = "Open Source · Elixir"
+heading = "Elixir Libraries"
+desc = "All open-source Elixir libraries crafted by Altenwald: zero-dependency BEAM tools, API integrations, XML, and XMPP."
+empty = "No Elixir projects published yet. Check back soon!"
+
+[languages.gleam]
+order = 3
+id = "gleam"
+name = "Gleam"
+uri = "gleam/"
+pill = "Open Source · Gleam"
+heading = "Gleam Libraries"
+desc = "Type-safe BEAM libraries crafted in Gleam by Altenwald."
+empty = "No Gleam projects published yet. Check back soon!"
+
+[languages.go]
+order = 4
+id = "go"
+name = "Go"
+uri = "go/"
+pill = "Open Source · Go"
+heading = "Go Libraries & Tools"
+desc = "Fast, clean, and reliable Go tools and packages crafted by Altenwald."
+empty = "No Go projects published yet. Check back soon!"
+
+[elixir_categories.all]
+order = 1
+id = "all"
+name = "All"
+uri = ""
+title = "Elixir"
+pill = "Open Source · Elixir"
+heading = "Elixir Libraries"
+desc = "All open-source Elixir libraries crafted by Altenwald: zero-dependency BEAM tools, API integrations, XML, and XMPP."
+
+[elixir_categories.0-deps]
+order = 2
+id = "0-deps"
+name = "0-deps"
+uri = "elixir/0-deps/"
+title = "Elixir 0-deps"
+pill = "Elixir · Zero-Dependency"
+heading = "Zero-Dependency & Pure BEAM"
+desc = "Libraries built purely on Elixir and Erlang/OTP with zero runtime dependencies, no NIFs, and no external binaries."
+
+[elixir_categories.apis]
+order = 3
+id = "apis"
+name = "APIs"
+uri = "elixir/apis/"
+title = "Elixir APIs"
+pill = "Elixir · APIs"
+heading = "APIs"
+desc = "Typed REST API integrations built on proven Elixir foundations."
+
+[elixir_categories.xml]
+order = 4
+id = "xml"
+name = "XML"
+uri = "elixir/xml/"
+title = "Elixir XML"
+pill = "Elixir · XML"
+heading = "XML & SOAP"
+desc = "Idiomatic XML parsing, serialization, and SOAP RPC libraries for Elixir."
+
+[elixir_categories.xmpp]
+order = 5
+id = "xmpp"
+name = "XMPP"
+uri = "elixir/xmpp/"
+title = "Elixir XMPP"
+pill = "Elixir · XMPP"
+heading = "XMPP Ecosystem"
+desc = "Components, XEP extensions, and testing tools for building scalable XMPP services in Elixir."

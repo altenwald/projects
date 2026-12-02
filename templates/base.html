@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{% block title %}{{ blog.title }}{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ blog.description }}">
+    <meta name="author" content="{{ blog.author }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{site_root}}favicon/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="{{site_root}}favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{site_root}}favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{site_root}}favicon/favicon-16x16.png">
+    <link href="{{site_root}}css/styles.css" rel="stylesheet">
+    <script>
+      (function () {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-inner">
+        <a class="brand" href="{{site_root}}">
+          <img class="brand-logo logo-light" src="{{site_root}}images/logos/altenwald.png" alt="Altenwald">
+          <img class="brand-logo logo-dark" src="{{site_root}}images/logos/altenwald_dark.png" alt="Altenwald">
+          <span class="brand-tag">Projects</span>
+        </a>
+        <nav class="nav-links">
+          <a href="{{site_root}}blog/">Blog</a>
+          <a href="{{site_root}}support/">Support</a>
+          <a href="https://github.com/altenwald" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://hex.pm/users/altenwald" target="_blank" rel="noopener">Hex.pm</a>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark mode">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+      <div class="subnav-wrap">
+        <nav class="subnav-inner" aria-label="Languages">
+          {% for lang in lang_nav %}
+          <a class="subnav-link {% if section.active_lang == lang.id %}active{% endif %}" href="{{site_root}}{{ lang.uri }}">{{ lang.name }}</a>
+          {% endfor %}
+        </nav>
+      </div>
+      {% block category_bar %}{% endblock %}
+    </header>
+
+    {% block body %}{% endblock %}
+
+    <footer class="site-footer">
+      Built with <a href="https://github.com/lambdapad/lambdapad" target="_blank" rel="noopener">Lambdapad</a> &middot;
+      &copy; Altenwald &middot;
+      <a href="{{site_root}}blog/">Blog</a> &middot;
+      <a href="{{site_root}}support/">Support</a> &middot;
+      <a href="https://github.com/altenwald" target="_blank" rel="noopener">github.com/altenwald</a>
+    </footer>
+    <script>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          localStorage.setItem('theme', next);
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Support — {{ blog.title }}{% endblock %}
+
+{% block body %}
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-pill">Sponsor Open Source</span>
+    <h1>Support Altenwald Projects</h1>
+    <p>Every library we publish is crafted with care, zero unnecessary dependencies, thorough tests, and clear documentation. Your support keeps them alive and evolving.</p>
+  </div>
+</section>
+
+<main class="container">
+  <div class="detail-card">
+    <h2 style="margin-top: 0; color: var(--navy);">Why sponsor our work?</h2>
+    <p>
+      Building and maintaining pure-BEAM open-source libraries — from static type analyzers and OpenAPI generators to zero-dependency PDF, XML, charting, and encryption tools — takes hundreds of hours of engineering, testing across OTP and Elixir releases, and answering community issues.
+    </p>
+    <p>
+      If any of our libraries saves your team time in production or helps you ship faster, please consider backing our work. Even a small recurring sponsorship or one-time contribution makes a real difference!
+    </p>
+
+    <div class="support-grid">
+      <article class="support-card">
+        <h2>GitHub Sponsors</h2>
+        <p>
+          Support us directly on GitHub with a monthly sponsorship or a one-time contribution. Ideal for individuals and companies using Altenwald libraries in production.
+        </p>
+        <div>
+          <a class="btn btn-primary" href="https://github.com/sponsors/altenwald" target="_blank" rel="noopener">Sponsor on GitHub &rarr;</a>
+        </div>
+      </article>
+
+      <article class="support-card">
+        <h2>PayPal Donation</h2>
+        <p>
+          Prefer a quick one-time donation? You can support our open-source development directly via PayPal — fast, simple, and without needing a GitHub account.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+          <a class="btn btn-primary" href="https://www.paypal.com/donate/?hosted_button_id=XK6Z5XATN77L2" target="_blank" rel="noopener">Donate via PayPal &rarr;</a>
+          <a class="btn" href="https://paypal.me/altenwaldsolutions" target="_blank" rel="noopener">paypal.me/altenwaldsolutions</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="support-grid">
+      <article class="support-card">
+        <a href="https://altenwald.com" target="_blank" rel="noopener">
+          <img class="support-logo logo-light" src="{{site_root}}images/logos/altenwald.png" alt="Altenwald">
+          <img class="support-logo logo-dark" src="{{site_root}}images/logos/altenwald_dark.png" alt="Altenwald">
+        </a>
+        <h2>Buy our Books</h2>
+        <p>
+          Support us by picking up our technical books on Elixir, Erlang/OTP, Phoenix, Ecto, and Gleam directly from Altenwald.
+        </p>
+        <div>
+          <a class="btn btn-primary" href="https://altenwald.com" target="_blank" rel="noopener">Visit altenwald.com &rarr;</a>
+        </div>
+      </article>
+
+      <article class="support-card">
+        <a href="https://dymmer.com" target="_blank" rel="noopener">
+          <img class="support-logo logo-light" src="{{site_root}}images/logos/dymmer.png" alt="Dymmer">
+          <img class="support-logo logo-dark" src="{{site_root}}images/logos/dymmer_dark.png" alt="Dymmer">
+        </a>
+        <h2>Register / Transfer Domains</h2>
+        <p>
+          Need a domain name for your next project? Register and manage your domains through Dymmer to help support our open-source work.
+        </p>
+        <div>
+          <a class="btn btn-primary" href="https://dymmer.com" target="_blank" rel="noopener">Visit dymmer.com &rarr;</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="support-note">
+      <h3>Other ways to help</h3>
+      <p>
+        Starring our repositories on <a href="https://github.com/altenwald" target="_blank" rel="noopener">GitHub</a>, reporting bugs, improving documentation, or sharing how you use our libraries in production also helps the community grow. Thank you!
+      </p>
+    </div>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} — {{ blog.title }}{% endblock %}
+
+{% block category_bar %}
+{% if section.active_lang == "elixir" %}
+<div class="subnav-wrap subnav-categories">
+  <nav class="subnav-inner" aria-label="Elixir Categories">
+    {% for cat in elixir_cat_nav %}
+    <a class="subnav-link {% if section.active_cat == cat.id %}active{% endif %}" href="{{site_root}}{{ cat.uri }}">{{ cat.name }}</a>
+    {% endfor %}
+  </nav>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block body %}
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-pill">{{ section.pill }}</span>
+    <h1>{{ section.heading }}</h1>
+    <p>{{ section.desc }}</p>
+  </div>
+</section>
+
+<main class="container">
+  <div class="grid">
+    {% for project in section.items %}
+      {% include "project_card.html" %}
+    {% empty %}
+      <div class="detail-card" style="grid-column: 1 / -1; text-align: center;">
+        <p style="margin: 0; color: var(--muted);">{{ section.empty }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}

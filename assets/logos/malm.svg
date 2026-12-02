@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="76 60 360 340" width="512" height="420">
+  <ellipse cx="256" cy="378" rx="146" ry="12" fill="#1b3566" opacity="0.10"/>
+
+  <!-- Envelope peeking from archive -->
+  <rect x="148" y="88" width="216" height="136" rx="16" fill="#eef4ff" stroke="#1b3566" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M154 96 L256 164 L358 96" fill="none" stroke="#2f6fd6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Archive box -->
+  <rect x="108" y="168" width="296" height="176" rx="20" fill="#d3e2fb" stroke="#1b3566" stroke-width="11" stroke-linejoin="round"/>
+  <rect x="96" y="156" width="320" height="46" rx="12" fill="#2f6fd6" stroke="#1b3566" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M116 170 H266" stroke="#ffffff" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Archive label / handle -->
+  <rect x="206" y="238" width="100" height="36" rx="10" fill="#eef4ff" stroke="#1b3566" stroke-width="8" stroke-linejoin="round"/>
+  <line x1="226" y1="256" x2="286" y2="256" stroke="#f5962a" stroke-width="10" stroke-linecap="round"/>
+</svg>
