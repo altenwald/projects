@@ -94,6 +94,36 @@ blog do
     set to: "site/favicon"
   end
 
+  assets "og_root" do
+    set from: "assets/og/*.png"
+    set to: "site/images/og"
+  end
+
+  assets "og_projects" do
+    set from: "assets/og/projects/*.png"
+    set to: "site/images/og/projects"
+  end
+
+  assets "og_blog" do
+    set from: "assets/og/blog/*.png"
+    set to: "site/images/og/blog"
+  end
+
+  assets "x_root" do
+    set from: "assets/x/*.png"
+    set to: "site/images/x"
+  end
+
+  assets "x_projects" do
+    set from: "assets/x/projects/*.png"
+    set to: "site/images/x/projects"
+  end
+
+  assets "x_blog" do
+    set from: "assets/x/blog/*.png"
+    set to: "site/images/x/blog"
+  end
+
   source projects: "projects/*.md"
   source posts: "posts/*.md"
 

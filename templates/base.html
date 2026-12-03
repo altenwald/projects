@@ -4,8 +4,30 @@
     <meta charset="utf-8">
     <title>{% block title %}{{ blog.title }}{% endblock %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{{ blog.description }}">
+    <meta name="description" content="{% if project %}{{ project.tagline }}{% elif post %}{{ post.excerpt }}{% elif section %}{{ section.desc }}{% else %}{{ blog.description }}{% endif %}">
     <meta name="author" content="{{ blog.author }}">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="{% if post %}article{% else %}website{% endif %}">
+    <meta property="og:site_name" content="Altenwald Projects">
+    <meta property="og:url" content="{% if project %}https://projects.altenwald.com/projects/{{ project.id }}/{% elif post %}https://projects.altenwald.com/blog/{{ post.id }}/{% elif posts %}https://projects.altenwald.com/blog/{% else %}https://projects.altenwald.com/{% endif %}">
+    <meta property="og:title" content="{% if project %}{{ project.title }} v{{ project.version }} — {{ blog.title }}{% elif post %}{{ post.title }} — {{ blog.title }}{% elif section %}{{ section.title }} — {{ blog.title }}{% else %}{{ blog.title }}{% endif %}">
+    <meta property="og:description" content="{% if project %}{{ project.tagline }}{% elif post %}{{ post.excerpt }}{% elif section %}{{ section.desc }}{% else %}{{ blog.description }}{% endif %}">
+    <meta property="og:image" content="{% if project %}https://projects.altenwald.com/images/og/projects/{{ project.id }}.png{% elif post %}https://projects.altenwald.com/images/og/blog/{{ post.id }}.png{% else %}https://projects.altenwald.com/images/og/default.png{% endif %}">
+    <meta property="og:image:secure_url" content="{% if project %}https://projects.altenwald.com/images/og/projects/{{ project.id }}.png{% elif post %}https://projects.altenwald.com/images/og/blog/{{ post.id }}.png{% else %}https://projects.altenwald.com/images/og/default.png{% endif %}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{% if project %}{{ project.title }}{% elif post %}{{ post.title }}{% else %}{{ blog.title }}{% endif %}">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@altenwald">
+    <meta name="twitter:creator" content="@altenwald">
+    <meta name="twitter:title" content="{% if project %}{{ project.title }} v{{ project.version }} — {{ blog.title }}{% elif post %}{{ post.title }} — {{ blog.title }}{% elif section %}{{ section.title }} — {{ blog.title }}{% else %}{{ blog.title }}{% endif %}">
+    <meta name="twitter:description" content="{% if project %}{{ project.tagline }}{% elif post %}{{ post.excerpt }}{% elif section %}{{ section.desc }}{% else %}{{ blog.description }}{% endif %}">
+    <meta name="twitter:image" content="{% if project %}https://projects.altenwald.com/images/x/projects/{{ project.id }}.png{% elif post %}https://projects.altenwald.com/images/x/blog/{{ post.id }}.png{% else %}https://projects.altenwald.com/images/x/default.png{% endif %}">
+    <meta name="twitter:image:alt" content="{% if project %}{{ project.title }}{% elif post %}{{ post.title }}{% else %}{{ blog.title }}{% endif %}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{site_root}}favicon/apple-icon-180x180.png">
     <link rel="icon" type="image/png" sizes="96x96" href="{{site_root}}favicon/favicon-96x96.png">
     <link rel="icon" type="image/png" sizes="32x32" href="{{site_root}}favicon/favicon-32x32.png">

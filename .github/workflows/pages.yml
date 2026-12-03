@@ -44,6 +44,9 @@ jobs:
       - name: Sync external project blogs
         run: elixir scripts/sync_blog.exs
 
+      - name: Generate OpenGraph & X cards
+        run: elixir scripts/og_cards.exs
+
       - name: Build site with Lambdapad
         run: ~/.mix/escripts/lpad
 
