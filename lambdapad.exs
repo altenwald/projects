@@ -209,6 +209,15 @@ blog do
     set transform_on_page: build_section("elixir", "xmpp")
   end
 
+  pages "elixir-apps" do
+    set from: :projects
+    set index: true
+    set template: "projects_list.html"
+    set uri: "/elixir/apps"
+    set var_name: "section"
+    set transform_on_page: build_section("elixir", "apps")
+  end
+
   pages "erlang" do
     set from: :projects
     set index: true

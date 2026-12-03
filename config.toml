@@ -95,6 +95,16 @@ pill = "Elixir · XMPP"
 heading = "XMPP Ecosystem"
 desc = "Components, XEP extensions, and testing tools for building scalable XMPP services in Elixir."
 
+[elixir_categories.apps]
+order = 6
+id = "apps"
+name = "Apps"
+uri = "elixir/apps/"
+title = "Elixir Applications"
+pill = "Elixir · Applications"
+heading = "Applications"
+desc = "Full-featured Elixir & Phoenix applications built on BEAM and CQRS/ES."
+
 [blog_sources.lambdapad]
 type = "rss"
 name = "Lambdapad Blog"
