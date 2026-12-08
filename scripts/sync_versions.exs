@@ -106,7 +106,8 @@ defmodule SyncVersions do
         fail("[#{pid}]: could not determine SemVer version from GitHub for #{slug}")
 
     released =
-      fetch_latest_commit_date(slug) ||
+      fetch_tag_commit_date(slug, version) ||
+        fetch_latest_commit_date(slug) ||
         fail("[#{pid}]: could not determine release date from GitHub for #{slug}")
 
     {"github", version, released}
@@ -153,21 +154,37 @@ defmodule SyncVersions do
     end)
   end
 
+  defp fetch_tag_commit_date(slug, version) do
+    Enum.find_value([version, "v" <> version], fn tag ->
+      url = "https://api.github.com/repos/#{slug}/commits?sha=#{URI.encode(tag)}&per_page=1"
+      fetch_commit_date(url)
+    end)
+  end
+
   defp fetch_latest_commit_date(slug) do
     url = "https://api.github.com/repos/#{slug}/commits?per_page=1"
+    fetch_commit_date(url)
+  end
 
-    case url |> http_get!() |> :json.decode() do
-      [commit | _] ->
-        date =
-          get_in(commit, ["commit", "committer", "date"]) ||
-            get_in(commit, ["commit", "author", "date"])
+  defp fetch_commit_date(url) do
+    case http_get(url) do
+      {:ok, body} ->
+        case :json.decode(body) do
+          [commit | _] ->
+            date =
+              get_in(commit, ["commit", "committer", "date"]) ||
+                get_in(commit, ["commit", "author", "date"])
 
-        if is_binary(date) and byte_size(date) >= 10 do
-          d = String.slice(date, 0, 10)
-          if Regex.match?(@date_re, d), do: d
+            if is_binary(date) and byte_size(date) >= 10 do
+              d = String.slice(date, 0, 10)
+              if Regex.match?(@date_re, d), do: d
+            end
+
+          _ ->
+            nil
         end
 
-      _ ->
+      {:error, _} ->
         nil
     end
   end
