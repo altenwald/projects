@@ -2,8 +2,8 @@ id      : passby
 title   : Passby
 category: 0-deps
 order   : 6
-version : 0.2.0
-released: 2026-08-31
+version : 0.3.0
+released: 2026-12-09
 language: Elixir
 license : MIT
 logo    : passby.svg
