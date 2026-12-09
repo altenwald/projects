@@ -3,7 +3,7 @@ title   : Lambdapad
 category: tools
 order   : 18
 version : 0.13.0
-released: 2026-11-30
+released: 2026-11-23
 language: Elixir
 license : Apache-2.0
 logo    : lambdapad.png

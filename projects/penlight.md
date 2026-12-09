@@ -2,8 +2,8 @@ id      : penlight
 title   : Penlight
 category: testing
 order   : 16
-version : 0.3.0
-released: 2026-11-29
+version : 0.4.0
+released: 2026-12-09
 language: Gleam
 license : Apache-2.0
 logo    : penlight.png
