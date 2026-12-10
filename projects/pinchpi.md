@@ -25,7 +25,7 @@ Add `pinchpi` to your `rebar.config` dependencies:
 
 ```erlang
 {deps, [
-    {pinchpi, "0.1.0"}
+    {pinchpi, "1.0.0"}
 ]}.
 ```
 
@@ -34,7 +34,7 @@ Or in `mix.exs`:
 ```elixir
 def deps do
   [
-    {:pinchpi, "~> 0.1.0"}
+    {:pinchpi, "~> 1.0"}
   ]
 end
 ```
