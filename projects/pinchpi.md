@@ -2,8 +2,8 @@ id      : pinchpi
 title   : PinchPi
 category: 0-deps
 order   : 15
-version : 0.1.0
-released: 2026-12-01
+version : 1.0.0
+released: 2026-12-10
 language: Erlang
 license : MIT
 logo    : pinchpi.png
